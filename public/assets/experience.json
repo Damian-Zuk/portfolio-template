@@ -1,0 +1,35 @@
+{
+  "experience": {
+    "workPlaces": [
+      {
+        "name": "Netflix",
+        "stack": ["Java", "Kotlin", "Python", "Cassandra", "Elasticsearch", "AWS", "Apache Kafka", "GraphQL", "Prometheus"],
+        "logo": "netflix.svg",
+        "link": "https://www.netflix.com/",
+        "yearStart": 2024,
+        "isPresent": true,
+        "directory": "netflix"
+      },
+      {
+        "name": "Microsoft",
+        "stack": ["C#", "TypeScript", "ASP.NET", "Entity Framework", "Blazor", "React", "gRPC", "Azure", "Docker", "Kubernetes"],
+        "logo": "microsoft.webp",
+        "link": "https://www.microsoft.com/",
+        "yearStart": 2021,
+        "yearEnd": 2024,
+        "isPresent": false,
+        "directory": "microsoft"
+      },
+      {
+        "name": "Google",
+        "stack": ["C++", "Python", "GCP", "Docker", "Kubernetes", "Terraform", "BigQuery", "Spanner", "gRPC", "Jenkins"],
+        "logo": "google.webp",
+        "link": "https://www.google.com/",
+        "yearStart": 2020,
+        "yearEnd": 2020,
+        "isPresent": false,
+        "directory": "google"
+      }
+    ]
+  }
+}

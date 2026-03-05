@@ -1,0 +1,150 @@
+@if (profile$ | async; as profile) {
+  
+<div class="about-page container py-4 mb-5">
+
+  <!-- AVATAR, GREETING -->
+  <div class="row align-items-center justify-content-center mb-5">
+    <div class="col-md-10" #animated>
+        <div class="row">
+
+          <div class="avatar-container col-md-4 mb-3 mb-md-0">
+            <div class="avatar-wrapper">
+              <img src="img/avatar.png" alt="Avatar"
+                class="profile-avatar img-fluid rounded-circle"
+              />
+              <a [href]="profile.githubLink" 
+                target="_blank" 
+                class="github-button">
+                <img src="img/github.svg" class="github-logo" alt="GitHub" height="20px" />
+              </a>
+            </div>
+          </div>
+      
+          <div class="profile-heading col-md-8">
+            <h1 class="greeting mb-2">
+              <span class="hand-container">
+                <span class="hand">🖐️</span>
+              </span>
+              {{ profile.header }}
+            </h1>
+            <div class="profile-description lead mb-0">
+              @for (desc of profile.description; track desc) {
+                <div>{{ desc }}</div>
+              }
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+
+  <!-- TECH STACK -->
+  <div class="row justify-content-center mb-5">
+    <div class="col-md-10">
+      <div class="tech-group row mb-2" #animated>
+        <div class="tech-label col-md-3 col-lg-4 fw-semibold text-md-end">
+          {{ 'ABOUT.PROGRAMMING_LANGS' | translate}}
+        </div>
+        <div class="tech-stack col-md-9 col-lg-8">
+          <app-technology-stack
+            [technologies]="profile.skills.languages">
+          </app-technology-stack>
+        </div>
+      </div>
+
+      <div class="tech-group row mb-2" #animated>
+        <div class="tech-label col-md-3 col-lg-4 fw-semibold text-md-end">
+          {{ 'ABOUT.FRAMEWORKS_LIBS' | translate }}
+        </div>
+        <div class="tech-stack col-md-9 col-lg-8">
+          <app-technology-stack
+            [technologies]="profile.skills.libraries">
+          </app-technology-stack>
+        </div>
+      </div>
+
+      <div class="tech-group row" #animated>
+        <div class="tech-label col-md-3 col-lg-4 fw-semibold text-md-end">
+          {{ 'ABOUT.ENVIRONMENT_TOOLS' | translate }}
+        </div>
+        <div class="tech-stack col-md-9 col-lg-8">
+          <app-technology-stack
+            [technologies]="profile.skills.environment">
+          </app-technology-stack>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+    <div class="about-section" #animated>
+      <div class="row justify-content-center mb-5">
+        <div class="col-lg-8 col-xl-7">
+          <h2 class="mb-3">
+            <i class="bi bi-mortarboard-fill me-2"></i>
+            {{ 'ABOUT.EDUCATION' | translate }}
+          </h2>
+          
+          @for (edu of profile.education; track edu.place + edu.yearStart) {
+            <div class="d-flex mb-3">
+              <a [href]="edu.logoLink" target="_blank" rel="noopener noreferrer">
+                <img class="me-1 px-2" style="height: 4.5rem" [src]="'img/' + edu.logoImage" [alt]="edu.place" />
+              </a>
+              <div>
+                <div class="fw-bold">{{ edu.place }}</div>
+                <div>
+                  <span class="text-secondary">{{ edu.yearStart }} – {{ edu.yearEnd }}</span>
+                </div>
+                <div>{{ edu.title }}</div>
+              </div>  
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- CERTIFICATES -->
+    <div class="about-section" #animated>
+      <div class="row justify-content-center mb-5">
+        <div class="col-lg-8 col-xl-7">
+          <h2 class="mb-3">
+            <i class="bi bi-award-fill me-2"></i>
+            {{ 'ABOUT.CERTIFICATES' | translate }}
+          </h2>
+          
+          @for (c of profile.certificates; track c.title) {
+            <div class="d-flex mb-3">
+              <a [href]="c.logoLink" target="_blank" rel="noopener noreferrer">
+                <img class="me-1 px-2" style="height: 4.5rem" [src]="'img/' + c.logoImage" [alt]="c.issuer"/>
+              </a>
+              <div>
+                <div class="fw-bold">{{ c.title }}</div>
+                <div>{{ c.issuer }}</div>
+                <div class="text-secondary">{{ c.issueLabel }}</div>
+              </div>  
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- LANGUAGES -->
+    <div class="about-section" #animated>
+      <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+          <h2 class="mb-3">
+            <i class="bi bi-translate me-2"></i>
+            {{ 'ABOUT.LANGUAGES' | translate }}
+          </h2>
+          @for (lang of profile.languages; track lang.countryCode) {
+            <div class="lang ms-2 mb-2">
+              <img class="me-2" [src]="`https://flagsapi.com/${lang.countryCode}/flat/64.png`" width="32px"/>
+              <span class="me-3">{{ lang.label }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+</div>
+}

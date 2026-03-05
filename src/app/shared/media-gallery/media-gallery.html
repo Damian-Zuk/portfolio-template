@@ -1,0 +1,41 @@
+<div class="thumbnail-gallery">
+  <button
+    class="gallery-nav-btn left"
+    type="button"
+    (click)="scrollLeft()"
+    aria-label="Scroll left"
+  >
+    <i class="bi bi-chevron-left"></i>
+  </button>
+
+  <div class="viewport" #viewport>
+    <div class="track">
+      @for (item of mediaItems; track item.mediaPath) {
+        <a
+          class="thumb glightbox"
+          [attr.data-gallery]="nameId"
+          [href]="item.mediaPath"
+        >
+          <img
+            [src]="item.thumbnailPath"
+            alt="thumbnail"
+          />
+          @if (isVideo(item)) {
+            <div class="play-icon">
+              <i class="bi bi-play-circle-fill"></i>
+            </div>
+          }
+        </a>
+      }
+    </div>
+  </div>
+
+  <button
+    class="gallery-nav-btn right"
+    type="button"
+    (click)="scrollRight()"
+    aria-label="Scroll right"
+  >
+    <i class="bi bi-chevron-right"></i>
+  </button>
+</div>

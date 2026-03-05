@@ -1,0 +1,9 @@
+@if (website$ | async; as website) {
+<footer>
+  {{ website.footerText }} &copy; {{ currentYear }}
+  <a [href]="website.githubLink" 
+    target="_blank">
+    <img src="img/github.svg" class="github-logo" alt="GitHub" height="20px" />
+  </a>
+</footer>
+}

@@ -1,0 +1,20 @@
+:host {
+  display: block;
+  max-width: 800px;
+  padding: 20px;
+  border-radius: 7px;
+  background-color: var(--surface-color);
+}
+
+.company-logo {
+  filter: drop-shadow(3px 3px 12px rgba(0, 0, 0, 0.2));
+}
+
+.work-place-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.work-year {
+  font-size: 1.2rem;
+}

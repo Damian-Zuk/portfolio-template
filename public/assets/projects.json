@@ -1,0 +1,28 @@
+{
+  "projects": [
+        {
+      "title": "Example App",
+      "techStack": ["Python", "HTML", "CSS", "JavaScript", "JSON", "Nmap XML", "NVDLib"],
+      "directory": "app",
+      "images": ["p1.png", "p2.png", "p3.png", "p4.png", "p5.png"],
+      "yearStart": 2024,
+      "github": "https://github.com/Damian-Zuk/cve-report-generator"
+    },
+    {
+      "title": "Example Game",
+      "techStack": ["C++", "SFML", "CMake"],
+      "directory": "game",
+      "images": ["v1.mp4", "v2.mp4", "v3.mp4", "p1.png", "p2.png", "p3.png", "p4.png", "p5.png", "p6.png", "p7.png"],
+      "yearStart": 2023,
+      "github": "https://github.com/Damian-Zuk/push-the-box"
+    },
+    {
+      "title": "Example Website",
+      "techStack": ["React", "FastAPI", "PostgreSQL", "Redis", "Bootstrap", "SQLAlchemy", "Pydantic", "JWT", "Docker"],
+      "directory": "website",
+      "images": ["p1.png", "p2.png", "p3.png", "p4.png"],
+      "yearStart": 2022,
+      "github": "https://github.com/Damian-Zuk/pollwizard"
+    }
+  ]
+}

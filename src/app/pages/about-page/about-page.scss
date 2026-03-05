@@ -1,0 +1,175 @@
+.profile-description {
+  max-width: 400px;
+  text-align: center;
+}
+
+.tech-stack {
+  max-width: 620px;
+}
+
+.hand-container {
+  display: inline-block;
+  transform: rotate(-30deg);
+  transform-origin: center;
+}
+
+.hand {
+  display: inline-block;
+  font-size: 3rem;
+  text-shadow: 0.1rem 0 black;
+  transform-origin: 60% 70%;
+  animation: hand-anim 1.5s ease-in-out;
+  animation-delay: 1s;
+}
+
+@keyframes hand-anim {
+  0%   { transform: rotate(0deg); }
+  10%  { transform: rotate(14deg); }
+  20%  { transform: rotate(-8deg); }
+  30%  { transform: rotate(14deg); }
+  40%  { transform: rotate(-4deg); }
+  50%  { transform: rotate(10deg); }
+  60%  { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes fade-in-left {
+  from {
+    transform: translateX(-10%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-right {
+  from {
+    transform: translateX(10%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-top {
+  from {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-bottom {
+  from {
+    transform: translateY(10%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.profile-heading {
+  animation: fade-in-right 0.7s ease-out;
+}
+
+.tech-label {
+  opacity: 0;
+}
+
+.show .tech-label {
+  animation: fade-in-right 0.5s ease-out;
+  animation-delay: 150ms;
+  animation-fill-mode: both;
+}
+
+.about-section {
+  opacity: 0;
+}
+
+.show.about-section {
+  animation: fade-in-left 1s ease-out both;
+}
+
+.github-button {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  text-decoration: none;
+}
+
+.github-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.avatar-wrapper {
+  position: relative;
+  width: 160px;
+  margin-left: auto;
+}
+
+.profile-avatar {
+  width: 160px;
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.avatar-container {
+  animation: fade-in-top 1s ease-out;
+}
+
+.profile-avatar {
+  display: block;
+  margin-left: auto;
+  transform: translateY(-5%);
+}
+
+@media (max-width: 768px) {
+  .avatar-wrapper {
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 991px) {
+  .greeting {
+    text-align: center;
+  }
+
+  .tech-group {
+    margin-top: 20px;
+  }
+
+  .profile-heading {
+    animation: fade-in-bottom 0.5s ease-out;
+  }
+}
+
+@media (max-width: 767px) {
+  .profile-description  {
+    margin: 0 auto;
+  }
+
+  .tech-label {
+    margin-bottom: 5px;
+  }
+}

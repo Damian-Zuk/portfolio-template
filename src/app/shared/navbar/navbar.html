@@ -1,0 +1,124 @@
+@if (website$ | async; as website) {
+<nav
+  id="navbar"
+  [className]="
+    isDarkMode ? 'navbar navbar-expand-lg navbar-dark' : 'navbar navbar-expand-lg navbar-light'
+  "
+>
+  <div class="container-fluid">
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold" routerLink="/">
+      <img class="website-logo" src="img/logo.svg" alt="logo" />
+      {{website.title}}
+    </a>
+
+    <!-- Hamburger -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarContent"
+      aria-controls="navbarContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <!-- Links -->
+      <ul class="navbar-nav mx-auto mb-lg-0">
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <i class="bi bi-person-fill me-1"></i>
+            {{ 'NAVBAR.ABOUT' | translate }}
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/experience" routerLinkActive="active">
+            <i class="bi bi-briefcase-fill me-1"></i>
+            {{ 'NAVBAR.EXPERIENCE' | translate }}
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/projects" routerLinkActive="active">
+            <img class="svg-icon" src="img/construction.svg" alt="projects">
+            {{ 'NAVBAR.PROJECTS' | translate }}
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contact" routerLinkActive="active"> 
+            <i class="bi bi-envelope-fill me-1"></i>
+            {{ 'NAVBAR.CONTACT' | translate }} 
+          </a>
+        </li>
+      </ul>
+      
+      <!-- Right controls -->
+      <div class="d-flex align-items-center">
+        <div class="lang-switch d-flex align-items-center gap-2">
+
+          <div class="lang-dropdown" tabindex="0">
+
+            <!-- Selected language -->
+            <div class="lang-selected">
+
+              @for (lang of website.languages; track lang.appCode) {
+                @if (lang.appCode === currentLang) {
+                  <img
+                    [src]="`https://flagsapi.com/${lang.countryCode}/flat/64.png`"
+                    height="32"
+                    class="flag"
+                  />
+                  <span class="label">{{ lang.label }}</span>
+                }
+              }
+
+              <i class="bi bi-chevron-down arrow"></i>
+            </div>
+
+            <!-- Dropdown menu -->
+            <div class="lang-menu">
+              @for (lang of website.languages; track lang.appCode; let idx = $index) {
+                @if (lang.appCode != currentLang) {
+                  <div
+                    class="lang-item"
+                    (click)="switchLanguage(lang.appCode)"
+                  >
+                    <img
+                      [src]="`https://flagsapi.com/${lang.countryCode}/flat/64.png`"
+                      height="32"
+                      class="flag"
+                    />
+                    <span class="label">{{ lang.label }}</span>
+                  </div>
+                }
+              }
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Theme toggle -->
+        <button id="toggle-theme" (click)="toggleTheme()" aria-label="Toggle theme">
+          <svg width="32px" height="32px" viewBox="0 0 2749 2749" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/">
+            <path class="sun" d="M402.497,1776.707l-402.497,-402.497l402.497,-402.497l0,-569.217l569.217,0l402.497,-402.497l402.497,402.497l569.217,0l0,569.217l402.497,402.497l-402.497,402.497l0,569.217l-569.217,0l-402.497,402.497l-402.497,-402.497l-569.217,0l0,-569.217Zm971.713,-1192.808c-436.185,0 -790.312,354.127 -790.312,790.312c0,436.185 354.127,790.312 790.312,790.312c436.185,0 790.312,-354.127 790.312,-790.312c0,-436.185 -354.127,-790.312 -790.312,-790.312Z"/>
+            <circle class="circle" cx="1374.21" cy="1374.21" r="625.086" />
+          </svg>
+        </button>
+
+      </div> 
+      
+    </div>
+  </div>
+</nav>
+}

@@ -1,0 +1,32 @@
+{
+  "NAVBAR": {
+    "ABOUT": "About",
+    "EXPERIENCE": "Experience",
+    "PROJECTS": "Projects",
+    "CONTACT": "Contact"
+  },
+  "ABOUT": {
+    "PROGRAMMING_LANGS": "Programming languages",
+    "FRAMEWORKS_LIBS": "Frameworks, libraries",
+    "ENVIRONMENT_TOOLS": "Environment, tools",
+    "EDUCATION": "Education",
+    "CERTIFICATES": "Certificates",
+    "LANGUAGES": "Languages"
+  },
+  "EXPERIENCE": {
+    "PRESENT": "present"
+  },
+  "PROJECTS": {
+    "SOURCE_CODE": "Source code"
+  },
+  "CONTACT": {
+    "CONTACT": "Contact",
+    "HEADER": "If you have a question or a collaboration idea — feel free to reach out.",
+    "REPLY": "I usually reply between",
+    "HOURS": "5:00 PM – 9:00 PM"
+  },
+  "OTHER": {
+    "SHOW_MORE": "Show more",
+    "SHOW_LESS": "Show less"
+  }
+}

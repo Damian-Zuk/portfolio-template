@@ -1,0 +1,11 @@
+@if (projects$ | async; as projects) {
+<div class="container pb-5 mb-5">
+  @for (project of projects; track project.title; let id = $index) {
+    <app-project-card 
+      class="mx-auto mb-4" 
+      [project]="project" 
+      [projectId]="id">
+    </app-project-card>
+  }
+</div>
+}

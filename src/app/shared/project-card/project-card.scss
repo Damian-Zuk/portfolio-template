@@ -1,0 +1,76 @@
+:host {
+  display: block;
+  max-width: 800px;
+  padding: 20px;
+  border-radius: 7px;
+  background-color: var(--surface-color);
+}
+
+.project-header {
+  display: ruby;
+  line-height: 1.5rem;
+}
+
+.project-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.wip-badge {
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.4rem 0.2rem 0.3rem;
+  border-radius: 5px;
+  background-color: rgb(231 171 10);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 1px 1px 2px black;
+  transform: translateY(-0.15rem);
+}
+
+@media (max-width: 991px) {
+  .wip-badge {
+    transform: translateY(-0.15rem);
+  }
+}
+
+.project-year {
+  font-size: 1.2rem;
+  transform: translateY(-0.1rem);
+}
+
+.github-source a {
+  color: var(--text-color);
+  text-decoration: underline;
+}
+
+.github-source a:hover {
+  color: var(--text-color);
+  text-shadow: 0px 0px 3px hsl(0 0% 50%);;
+}
+
+.github-source a:visited {
+  color: var(--text-color);
+}
+
+.github-logo {
+  transform: translateY(-2px);
+  margin-left: 3px;
+}
+
+.project-images {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  text-decoration: none;
+  
+  .spotlight {
+    margin-right: 10px;
+  }
+}

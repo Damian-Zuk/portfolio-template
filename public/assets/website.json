@@ -1,0 +1,19 @@
+{
+  "website": {
+    "title": "my-portfolio.com",
+    "footerText": "John Doe — Software Engineer",
+    "githubLink": "https://github.com/",
+    "languages": [
+      {
+        "label": "EN",
+        "countryCode": "GB",
+        "appCode": "en"   
+      },
+      {
+        "label": "PL",
+        "countryCode": "PL",
+        "appCode": "pl"
+      }
+    ]
+  }
+}

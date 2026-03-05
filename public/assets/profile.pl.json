@@ -1,0 +1,71 @@
+{
+  "profile": {
+    "name": "John",
+    "fullName": "John Doe",
+    "avatar": "avatar.png",
+    "email": "my.email@gmail.com",
+    "phone": "+48000000000",
+    "githubLink": "https://github.com/",
+    "education": [
+      {
+        "place": "Politechnika Rzeszowska",
+        "title": "Informatyka: Cyberbezpieczeństwo i technologie chmurowe (magister)",
+        "yearStart": 2023,
+        "yearEnd": 2024,
+        "logoImage": "prz.png",
+        "logoLink": "https://prz.edu.pl/"
+      },
+      {
+        "place": "Politechnika Rzeszowska",
+        "title": "Informatyka: Systemy i sieci komputerowe (inżynier)",
+        "yearStart": 2019,
+        "yearEnd": 2023,
+        "logoImage": "prz.png",
+        "logoLink": "https://prz.edu.pl/"
+      }
+    ],
+    "skills": {
+      "languages": ["C++", "Python", "C#", "SQL", "JavaScript", "TypeScript", "HTML", "CSS", "SCSS"],
+      "libraries": ["ASP.NET", "Entity Framework", "FluentValidation", "Blazor", "Angular", "React", "Bootstrap", "PostgreSQL",  "MySQL", "Redis",  "FastAPI", "SQLAlchemy", "Pydantic", "Sklearn"],
+      "environment": ["GNU/Linux", "Windows", "Git", "Bitbucket", "Docker", "AWS", "Google Cloud", "Ansible", "Visual Studio", "VS Code", "Unreal Enigne 5", "CMake", "Premake5", "LaTeX", "AI / LLM"]
+    },
+    "certificates": [
+      {
+        "issuer": "Cisco Networking Academy",
+        "title": "IoT Fundamentals: IoT Security",
+        "issueLabel": "Wydany czerwiec 2024",
+        "logoImage": "cisco.png",
+        "logoLink": "https://www.netacad.com/"
+      },
+      {
+        "issuer": "Cisco Networking Academy",
+        "title": "Cybersecurity Essentials",
+        "issueLabel": "Wydany czerwiec 2022",
+        "logoImage": "cisco.png",
+        "logoLink": "https://www.netacad.com/"
+      },
+      {
+        "issuer": "Palo Alto Networks Cybersecurity Academy",
+        "title": "Network Security Fundamentals",
+        "issueLabel": "Wydany styczeń 2022",
+        "logoImage": "palo-alto.png",
+        "logoLink": "https://www.paloaltonetworks.com/services/education/academy"
+      }
+    ],
+    "languages": [
+      {
+        "label": "Polski (ojczysty)",
+        "countryCode": "PL"
+      }, 
+      {
+        "label": "Angielski (B2)",
+        "countryCode": "GB"
+      }
+    ],
+    "header": "Cześć, tu John",
+    "description": [
+      "Jestem inżynierem oprogramowania.",
+      "Technologie, z którymi pracuję:"
+    ]
+  }
+}

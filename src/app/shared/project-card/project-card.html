@@ -1,0 +1,63 @@
+<div class="row">
+  <div class="col-md-8">
+    <div class="project-header">
+      
+      <!-- PROJECT TITLE -->
+      <div class="project-title me-2 mb-2">
+        {{project.title}}
+      </div>
+      @if (project.wip) {
+        <div class="wip-badge me-2 mb-2">
+          <i class="bi bi-hammer me-1"></i>
+          WIP
+        </div>
+      }
+      <!-- YEAR -->
+      @if (project.yearStart) {
+        <div class="project-year text-secondary mb-2">
+          @if (project.yearEnd) {
+            ({{project.yearStart}}–{{project.yearEnd}})
+          } @else {
+            ({{project.yearStart}})
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- SOURCE CODE LINK -->
+  <div class="github-source col-md-4 mb-xs-1 mb-sm-1">
+    <div class="d-flex gap-2 mb-2">
+      <div class="ms-md-auto">
+        @if (project.github) {
+          <a [href]="project.github" target="_blank">
+            {{ 'PROJECTS.SOURCE_CODE' | translate }}
+            <img class="github-logo" src="img/github.svg" height="20px" alt="github" />
+          </a>
+        } @else {
+          <div class="text-secondary">
+            {{ 'PROJECTS.SOURCE_CODE' | translate }}
+            <i class="bi bi-lock-fill"></i>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+<!-- TECH STACK -->
+<app-technology-stack 
+  [technologies]="project.techStack">
+</app-technology-stack>
+
+<!-- DESCRIPTION -->
+<app-markdown-description 
+  [markdownPath]="`assets/projects/${project.directory}/description.${descriptionLang}.md`"
+></app-markdown-description>
+
+<!-- MEDIA -->
+<app-media-gallery
+  class="mt-1"
+  [nameId]="'gallery_' + projectId"
+  [mediaItems]="mediaObjects"
+></app-media-gallery>
+

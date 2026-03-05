@@ -1,0 +1,201 @@
+{
+  "technologies": [
+    {
+      "label": "C++",
+      "color": "#00599C"
+    },
+    {
+      "label": "C#",
+      "color": "#189F20"
+    },
+    {
+      "label": "Python",
+      "color": "#3473A4"
+    },
+    {
+      "label": "SQL",
+      "color": "#00558B"
+    },
+    {
+      "label": "JavaScript",
+      "color": "#DBC611"
+    },
+    {
+      "label": "TypeScript",
+      "color": "#3178C6"
+    },
+    {
+      "label": "HTML",
+      "color": "#E44D26"
+    },
+    {
+      "label": "CSS",
+      "color": "#33A8DD"
+    },
+    {
+      "label": "SCSS",
+      "color": "#CF649B"
+    },
+    {
+      "label": "PHP",
+      "color": "#7B7FB5"
+    },
+    {
+      "label": "Symfony5",
+      "color": "#362C75"
+    },
+    {
+      "label": "ASP.NET",
+      "color": "#6D409D"
+    },
+    {
+      "label": "Entity Framework",
+      "color": "#6D409D"
+    },
+    {
+      "label": "FluentValidation",
+      "color": "#6D409D"
+    },
+    {
+      "label": "Blazor",
+      "color": "#6D409D"
+    },
+        {
+      "label": "Blazor Hybrid",
+      "color": "#6D409D"
+    },
+    {
+      "label": "PostgreSQL",
+      "color": "#2F6792"
+    },
+    {
+      "label": "MySQL",
+      "color": "#E48E00"
+    },
+    {
+      "label": "Redis",
+      "color": "#D82C20"
+    },
+    {
+      "label": "Bootstrap",
+      "color": "#573D7C"
+    },
+    {
+      "label": "MudBlazor",
+      "color": "#573D7C"
+    },
+    {
+      "label": "Angular",
+      "color": "#C50836"
+    },
+    {
+      "label": "React",
+      "color": "#53C1DE"
+    },
+    {
+      "label": "Java",
+      "color": "#F89917"
+    },
+    {
+      "label": "Kotlin",
+      "color": "#AE27EB"
+    },
+    {
+      "label": "Cassandra",
+      "color": "#0988B2"
+    },
+    {
+      "label": "Elasticsearch",
+      "color": "#EEBE16"
+    },
+    {
+      "label": "AWS",
+      "color": "#F69117"
+    },
+    {
+      "label": "GraphQL",
+      "color": "#E632AD"
+    },
+    {
+      "label": "Prometheus",
+      "color": "#E75733"
+    },
+    {
+      "label": "Apache Kafka",
+      "color": "#080808"
+    },
+    {
+      "label": "gRPC",
+      "color": "#244B5A"
+    },
+    {
+      "label": "Azure",
+      "color": "#088DD7"
+    },
+    {
+      "label": "Docker",
+      "color": "#006FBC"
+    },
+    {
+      "label": "Kubernetes",
+      "color": "#2E6CE6"
+    },
+    {
+      "label": "GCP",
+      "color": "#EC4A3D"
+    },
+    {
+      "label": "Terraform",
+      "color": "#6548EB"
+    },
+    {
+      "label": "BigQuery",
+      "color": "#558AED"
+    },
+    {
+      "label": "Spanner",
+      "color": "#0AAF58"
+    },
+    {
+      "label": "Jenkins",
+      "color": "#C33623"
+    },
+    {
+      "label": "FastAPI",
+      "color": "#05988A"
+    },
+    {
+      "label": "Django",
+      "color": "#174435"
+    },
+    {
+      "label": "SQLAlchemy",
+      "color": "#8DC639"
+    },
+    {
+      "label": "Pydantic",
+      "color": "#8DC639"
+    },
+    {
+      "label": "Sklearn",
+      "color": "#8DC639"
+    },
+    {
+      "label": "Pandas",
+      "color": "#8DC639"
+    },
+    {
+      "label": "NumPy",
+      "color": "#8DC639"
+    },
+    {
+      "label": "BeautifulSoup4",
+      "color": "#8DC639"
+    },
+    {
+      "label": "Selenium",
+      "color": "#8DC639"
+    }
+
+  ]
+}

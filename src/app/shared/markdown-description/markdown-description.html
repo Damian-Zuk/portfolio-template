@@ -1,0 +1,30 @@
+<div #description
+  class="description"
+  [class.collapsed]="!showFullDescription"
+>
+  <markdown 
+    [src]="markdownPath"
+    (load)="onMarkdownRendered()"
+  ></markdown>
+
+  @if (collapsible && showToggle && !showFullDescription) {
+    <div class="fade-gradient"></div>
+  }
+</div>
+
+@if (collapsible && showToggle) {
+  <div class="row mb-3">
+    <button 
+      class="toggle-btn mx-auto"
+      (click)="toggleDescription()"
+    >
+      @if (showFullDescription) {
+        <i class="bi bi-chevron-double-up me-1"></i>
+        {{ 'OTHER.SHOW_LESS' | translate }}
+      } @else {
+        <i class="bi bi-chevron-double-down me-1"></i>
+        {{ 'OTHER.SHOW_MORE' | translate }}
+      }
+    </button>
+  </div>
+}

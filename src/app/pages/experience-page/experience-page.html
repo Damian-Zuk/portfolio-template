@@ -1,0 +1,11 @@
+@if (experience$ | async; as experience) {
+<div class="container pb-5 mb-5">
+  @for (workPlace of experience.workPlaces; track $index; let id = $index) {
+    <app-work-place-card 
+      class="mx-auto mb-4" 
+      [workPlace]="workPlace" 
+      [workId]="id">
+    </app-work-place-card>
+  }
+</div>
+}

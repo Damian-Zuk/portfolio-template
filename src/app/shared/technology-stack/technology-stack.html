@@ -1,0 +1,6 @@
+@for (techName of technologies; track techName) {
+  <app-technology-badge 
+    class="me-1" 
+    [technology]="technologyMapper.fromLabel(techName)"
+  ></app-technology-badge>
+}

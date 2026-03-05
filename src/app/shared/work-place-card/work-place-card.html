@@ -1,0 +1,36 @@
+<div class="row">
+  <!-- COMPANY LOGO -->
+  <div class="d-flex">
+    <a [href]="workPlace.link" target="_blank">
+      <img class="company-logo me-2"
+      [src]="`assets/experience/${workPlace.directory}/${workPlace.logo}`"
+      [alt]="workPlace.name"
+      height="30px" 
+      />
+    </a>
+
+    <!-- YEAR -->
+    <div class="work-year text-secondary mb-2">
+      @if (workPlace.isPresent) {
+        ({{workPlace.yearStart}} &mdash; {{ 'EXPERIENCE.PRESENT' | translate }})
+      } @else {
+        @if (workPlace.yearEnd && (workPlace.yearStart != workPlace.yearEnd)) {
+          ({{workPlace.yearStart}} &mdash; {{workPlace.yearEnd}})
+        } @else {
+          ({{workPlace.yearStart}})
+        }
+      }
+    </div>
+  </div>
+
+</div>
+
+<app-technology-stack
+  class="mt-2"
+  [technologies]="workPlace.stack"
+></app-technology-stack>
+
+<app-markdown-description
+  [markdownPath]="`assets/experience/${workPlace.directory}/description.${descriptionLang}.md`"
+  [collapsible]="false"
+></app-markdown-description>
