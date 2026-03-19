@@ -11,7 +11,13 @@
     "ENVIRONMENT_TOOLS": "Środowisko, narzędzia",
     "EDUCATION": "Edukacja",
     "CERTIFICATES": "Certyfikaty",
-    "LANGUAGES": "Języki"
+    "LANGUAGES": "Języki",
+    "EXPERIENCE": "Firmy, z którymi miałem okazję współpracować.",
+    "PROJECTS": "W ciągu ostatnich lat stworzyłem wiele ciekawych projektów.",
+    "CONTACT": "Masz jakieś pytania? Skontaktuj się ze mną.",
+    "EXPERIENCE_BTN": "Sprawdź",
+    "PROJECTS_BTN": "Sprawdź",
+    "CONTACT_BTN": "Kontakt"
   },
   "EXPERIENCE": {
     "PRESENT": "teraz"

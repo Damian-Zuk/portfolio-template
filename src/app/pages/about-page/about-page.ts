@@ -8,6 +8,7 @@ import {
   ElementRef
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 import { ProfileService } from '../../services/profile.service';
 import { Profile } from '../../interfaces/profile.interface';
@@ -18,7 +19,7 @@ import { TechnologyStack } from '../../shared/technology-stack/technology-stack'
 
 @Component({
   selector: 'app-about-page',
-  imports: [TechnologyStack, CommonModule, TranslatePipe],
+  imports: [RouterModule, TechnologyStack, CommonModule, TranslatePipe],
   templateUrl: './about-page.html',
   styleUrl: './about-page.scss',
 })

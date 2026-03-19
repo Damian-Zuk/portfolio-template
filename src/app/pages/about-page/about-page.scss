@@ -4,7 +4,7 @@
 }
 
 .tech-stack {
-  max-width: 620px;
+  max-width: 600px;
 }
 
 .hand-container {
@@ -142,6 +142,15 @@
   display: block;
   margin-left: auto;
   transform: translateY(-5%);
+}
+
+.projects-icon {
+  height: 1.3em;
+  transform: translate(-0.125em, -0.1em);
+}
+
+.about-section .btn {
+  background-color: var(--accent-color);
 }
 
 @media (max-width: 768px) {

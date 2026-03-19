@@ -11,7 +11,13 @@
     "ENVIRONMENT_TOOLS": "Environment, tools",
     "EDUCATION": "Education",
     "CERTIFICATES": "Certificates",
-    "LANGUAGES": "Languages"
+    "LANGUAGES": "Languages",
+    "EXPERIENCE": "Companies I have had the opportunity to work with.",
+    "PROJECTS": "Over the past few years, I have had the opportunity to create many interesting projects.",
+    "CONTACT": "Do you have any questions? Please contact me.",
+    "EXPERIENCE_BTN": "Check out",
+    "PROJECTS_BTN": "Check out",
+    "CONTACT_BTN": "Contact"
   },
   "EXPERIENCE": {
     "PRESENT": "present"

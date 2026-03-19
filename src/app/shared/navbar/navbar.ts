@@ -7,8 +7,8 @@ import {
 } from "@ngx-translate/core";
 import { ProfileService } from '../../services/profile.service';
 import { WebsiteService } from '../../services/website.service';
-import { Observable } from 'rxjs';
 import { Website } from '../../interfaces/website.interface';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-navbar',
