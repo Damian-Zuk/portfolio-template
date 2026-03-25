@@ -30,6 +30,7 @@ export class MarkdownDescription {
   
   onMarkdownRendered() : void {
     this.updateInternalState(); 
+    this.wasInitialized = true;
     setTimeout(() => {
       const el = this.descriptionRef.nativeElement;   
       el.classList.add('animated-collapse');
@@ -48,10 +49,14 @@ export class MarkdownDescription {
     const el = this.descriptionRef.nativeElement;
     this.height = el.scrollHeight;
 
-    const threshold = 20;
-    this.showToggle = this.height  > (this.collapseHeight + threshold);
-    this.showFullDescription = false;
-    el.style.maxHeight = this.collapseHeight + 'px';
+    if (!this.wasInitialized) {
+      const threshold = 20;
+      this.showToggle = this.height  > (this.collapseHeight + threshold);
+      this.showFullDescription = false;
+      el.style.maxHeight = this.collapseHeight + 'px';
+    } else if (this.showFullDescription) {
+      el.style.maxHeight = this.height + 5 + 'px';
+    }
   }
 
   toggleDescription() : void {
