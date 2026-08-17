@@ -195,7 +195,62 @@
     {
       "label": "Selenium",
       "color": "#8DC639"
+    },
+    {
+      "label": "Groovy",
+      "color": "#619CBC"
+    },
+    {
+      "label": "Scala",
+      "color": "#D73222"
+    },
+    {
+      "label": "Bash",
+      "color": "#3C4548"
+    },
+    {
+      "label": "Spring Boot",
+      "color": "#6AAD3D"
+    },
+    {
+      "label": "Jersey",
+      "color": "#F7B90B"
+    },
+    {
+      "label": "RxJava",
+      "color": "#EA008B"
+    },
+    {
+      "label": "JUnit",
+      "color": "#249C5F"
+    },
+    {
+      "label": "Mockito",
+      "color": "#79A244"
+    },
+    {
+      "label": "Git",
+      "color": "#E84D31"
+    },
+    {
+      "label": "Gradle",
+      "color": "#022E38"
+    },
+    {
+      "label": "Maven",
+      "color": "#0480F7"
+    },
+    {
+      "label": "IntelliJ IDEA",
+      "color": "#4466CD"
+    },
+    {
+      "label": "Grafana",
+      "color": "#ED821C"
+    },
+    {
+      "label": "Spinnaker",
+      "color": "#02BFDC"
     }
-
   ]
 }

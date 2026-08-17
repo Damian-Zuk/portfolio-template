@@ -25,9 +25,9 @@
       }
     ],
     "skills": {
-      "languages": ["C++", "Python", "C#", "SQL", "JavaScript", "TypeScript", "HTML", "CSS", "SCSS"],
-      "libraries": ["ASP.NET", "Entity Framework", "FluentValidation", "Blazor", "Angular", "React", "Bootstrap", "PostgreSQL",  "MySQL", "Redis",  "FastAPI", "SQLAlchemy", "Pydantic", "Sklearn"],
-      "environment": ["GNU/Linux", "Windows", "Git", "Bitbucket", "Docker", "AWS", "Google Cloud", "Ansible", "Visual Studio", "VS Code", "Unreal Enigne 5", "CMake", "Premake5", "LaTeX", "AI / LLM"]
+      "languages": ["Java", "Kotlin", "Python", "JavaScript", "TypeScript", "SQL", "Groovy", "Scala", "Bash"],
+      "libraries": ["Spring Boot", "GraphQL", "gRPC", "Jersey", "RxJava", "JUnit", "Mockito", "Cassandra", "Elasticsearch", "Apache Kafka", "Redis", "Prometheus"],
+      "environment": ["GNU/Linux", "Git", "GitHub", "Docker", "Kubernetes", "AWS", "Terraform", "Jenkins", "Gradle", "Maven", "IntelliJ IDEA", "Grafana", "Spinnaker", "CI/CD"]
     },
     "certificates": [
       {
