@@ -1,9 +1,9 @@
-import { Component, Input, OnInit, OnDestroy } from '@angular/core';
+import { Component, Input, Signal } from '@angular/core';
 import { WorkPlace } from '../../interfaces/experience.interface';
 import { TechnologyStack } from '../technology-stack/technology-stack';
 import { MarkdownDescription } from '../markdown-description/markdown-description';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { Subscription } from 'rxjs';
+import { AppLang, LanguageService } from '../../services/language.service';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-work-place-card',
@@ -11,27 +11,13 @@ import { Subscription } from 'rxjs';
   templateUrl: './work-place-card.html',
   styleUrl: './work-place-card.scss',
 })
-export class WorkPlaceCard implements OnInit, OnDestroy {
+export class WorkPlaceCard {
   @Input({ required: true }) workPlace!: WorkPlace;
   @Input({ required: true }) workId!: number;
 
-  private langSub!: Subscription;
-  descriptionLang!: string;
+  readonly descriptionLang: Signal<AppLang>;
 
-  constructor(
-    private translateService: TranslateService
-  ) {}
-
-  ngOnInit(): void {
-    this.descriptionLang = this.translateService.getCurrentLang();
-    
-    this.langSub = this.translateService.onLangChange
-      .subscribe(event => {
-        this.descriptionLang = event.lang;
-    });
-  }
-
-  ngOnDestroy(): void {
-    this.langSub.unsubscribe();
+  constructor(languageService: LanguageService) {
+    this.descriptionLang = languageService.current;
   }
 }

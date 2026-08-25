@@ -2,7 +2,7 @@ import {
   Component,
   Input,
   OnInit,
-  OnDestroy
+  Signal
 } from '@angular/core';
 
 import { Project } from '../../interfaces/project.interface';
@@ -11,9 +11,9 @@ import { MarkdownDescription } from '../markdown-description/markdown-descriptio
 import { MediaGallery } from '../media-gallery/media-gallery';
 import { MediaObject } from '../../media/media-object.interface';
 import { MediaMapper } from '../../media/media-object.mapper';
+import { AppLang, LanguageService } from '../../services/language.service';
 
-import { TranslateService, TranslatePipe } from '@ngx-translate/core';
-import { Subscription } from 'rxjs';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-project-card',
@@ -21,35 +21,23 @@ import { Subscription } from 'rxjs';
   templateUrl: './project-card.html',
   styleUrl: './project-card.scss',
 })
-export class ProjectCard implements OnInit, OnDestroy {
+export class ProjectCard implements OnInit {
   @Input({ required: true }) project!: Project;
   @Input({ required: true }) projectId!: number;
 
-  private langSub!: Subscription;
-  descriptionLang!: string;
+  readonly descriptionLang: Signal<AppLang>;
 
   mediaObjects!: MediaObject[];
 
-  constructor(
-    private translateService: TranslateService
-  ) {}
+  constructor(languageService: LanguageService) {
+    this.descriptionLang = languageService.current;
+  }
 
   ngOnInit(): void {
     this.mediaObjects = MediaMapper.map(
       `assets/projects/${this.project.directory}`,
       this.project.images
     );
-
-    this.descriptionLang = this.translateService.getCurrentLang();
-    
-    this.langSub = this.translateService.onLangChange
-      .subscribe(event => {
-        this.descriptionLang = event.lang;
-    });
-  }
-
-  ngOnDestroy(): void {
-    this.langSub.unsubscribe();
   }
 
 }

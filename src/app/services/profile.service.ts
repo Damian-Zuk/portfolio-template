@@ -1,7 +1,8 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject, filter, switchMap, map } from 'rxjs';
+import { EMPTY, Observable, catchError, map, shareReplay, switchMap } from 'rxjs';
 import { Profile } from '../interfaces/profile.interface';
+import { LanguageService } from './language.service';
 
 interface ProfileResponse {
   profile: Profile;
@@ -12,21 +13,23 @@ interface ProfileResponse {
 })
 export class ProfileService {
 
-  private url$ = new BehaviorSubject<string | null>(null);
+  private readonly http = inject(HttpClient);
+  private readonly languageService = inject(LanguageService);
 
-  private profile$ = this.url$.pipe(
-    filter((url): url is string => !!url),
-    switchMap(url =>
-      this.http.get<ProfileResponse>(url)
+  private profile$ = this.languageService.lang$.pipe(
+    switchMap(lang =>
+      this.http.get<ProfileResponse>(`assets/profile.${lang}.json`).pipe(
+        // Caught inside the inner observable so a failed request cannot kill the
+        // language stream — otherwise every later language switch is dead too.
+        catchError((error: unknown) => {
+          console.error(`Could not load profile for language "${lang}"`, error);
+          return EMPTY;
+        })
+      )
     ),
-    map(res => res.profile)
+    map(res => res.profile),
+    shareReplay({ bufferSize: 1, refCount: false })
   );
-
-  constructor(private http: HttpClient) {}
-
-  load(url: string) {
-    this.url$.next(url);
-  }
 
   getProfile(): Observable<Profile> {
     return this.profile$;

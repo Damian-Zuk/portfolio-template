@@ -73,7 +73,7 @@
             <div class="lang-selected">
 
               @for (lang of website.languages; track lang.appCode) {
-                @if (lang.appCode === currentLang) {
+                @if (lang.appCode === languageService.current()) {
                   <img
                     [src]="`https://flagsapi.com/${lang.countryCode}/flat/64.png`"
                     height="32"
@@ -89,7 +89,7 @@
             <!-- Dropdown menu -->
             <div class="lang-menu">
               @for (lang of website.languages; track lang.appCode; let idx = $index) {
-                @if (lang.appCode != currentLang) {
+                @if (lang.appCode != languageService.current()) {
                   <div
                     class="lang-item"
                     (click)="switchLanguage(lang.appCode)"

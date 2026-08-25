@@ -12,11 +12,13 @@ import {provideHttpClient} from "@angular/common/http";
 import {provideTranslateService} from "@ngx-translate/core";
 import {provideTranslateHttpLoader} from '@ngx-translate/http-loader'
 
+import { DEFAULT_LANG, resolveInitialLang } from './services/language.service';
+
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes, withInMemoryScrolling({
+    provideRouter(routes,  withInMemoryScrolling({
         scrollPositionRestoration: 'enabled',
         anchorScrolling: 'enabled'
       })),
@@ -25,7 +27,8 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     provideTranslateService({
       loader: provideTranslateHttpLoader({prefix:'./assets/i18n/', suffix:'.json'}),
-      fallbackLang: 'en'
+      fallbackLang: DEFAULT_LANG,
+      lang: resolveInitialLang()
     })
   ]
 };

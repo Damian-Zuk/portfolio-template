@@ -14,7 +14,7 @@ import { ProfileService } from '../../services/profile.service';
 import { Profile } from '../../interfaces/profile.interface';
 
 import { Observable, startWith } from 'rxjs';
-import { TranslateService, TranslatePipe } from "@ngx-translate/core";
+import { TranslatePipe } from "@ngx-translate/core";
 import { TechnologyStack } from '../../shared/technology-stack/technology-stack';
 
 @Component({
@@ -31,13 +31,10 @@ export class AboutPage implements OnInit, AfterViewInit, OnDestroy {
   animatedElements!: QueryList<ElementRef<HTMLElement>>;
 
   constructor(
-    private profileService: ProfileService,
-    private translate: TranslateService
+    private profileService: ProfileService
   ) {}
 
   ngOnInit(): void {
-    const lang = this.translate.getCurrentLang();
-    this.profileService.load(`assets/profile.${lang}.json`);
     this.profile$ = this.profileService.getProfile();
   }
 

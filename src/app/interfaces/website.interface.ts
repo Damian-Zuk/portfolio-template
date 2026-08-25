@@ -2,7 +2,7 @@ export interface Website {
   title: string;
   footerText: string;
   githubLink: string;
-  languages: WebsiteLang[]; 
+  languages: WebsiteLang[];
 }
 
 export interface WebsiteLang {
