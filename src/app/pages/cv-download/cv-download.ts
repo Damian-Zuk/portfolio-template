@@ -3,6 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 
 import { WebsiteService } from '../../services/website.service';
+import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-cv-download',
@@ -12,6 +13,7 @@ export class CvDownload implements OnInit {
   private platformId = inject(PLATFORM_ID);
   private router = inject(Router);
   private websiteService = inject(WebsiteService);
+  private languageService = inject(LanguageService);
 
   ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) {
@@ -26,7 +28,7 @@ export class CvDownload implements OnInit {
       link.click();
       link.remove();
 
-      this.router.navigate(['/']);
+      this.router.navigate(this.languageService.link());
     });
   }
 }

@@ -7,7 +7,7 @@
 >
   <div class="container-fluid">
     <!-- Logo -->
-    <a class="navbar-brand fw-bold" routerLink="/">
+    <a class="navbar-brand fw-bold" [routerLink]="languageService.link()">
       <img class="website-logo" src="img/logo.svg" alt="logo" />
       {{website.title}}
     </a>
@@ -32,7 +32,7 @@
         <li class="nav-item">
           <a
             class="nav-link"
-            routerLink="/"
+            [routerLink]="languageService.link()"
             routerLinkActive="active"
             [routerLinkActiveOptions]="{ exact: true }"
           >
@@ -42,21 +42,21 @@
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" routerLink="/experience" routerLinkActive="active">
+          <a class="nav-link" [routerLink]="languageService.link('experience')" routerLinkActive="active">
             <i class="bi bi-briefcase-fill me-1"></i>
             {{ 'NAVBAR.EXPERIENCE' | translate }}
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" routerLink="/projects" routerLinkActive="active">
+          <a class="nav-link" [routerLink]="languageService.link('projects')" routerLinkActive="active">
             <img class="svg-icon" src="img/construction.svg" alt="projects">
             {{ 'NAVBAR.PROJECTS' | translate }}
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" routerLink="/contact" routerLinkActive="active"> 
+          <a class="nav-link" [routerLink]="languageService.link('contact')" routerLinkActive="active">
             <i class="bi bi-envelope-fill me-1"></i>
             {{ 'NAVBAR.CONTACT' | translate }} 
           </a>

@@ -8,7 +8,7 @@ import { provideMarkdown } from 'ngx-markdown';
 import { routes } from './app.routes';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 
-import {provideHttpClient} from "@angular/common/http";
+import {provideHttpClient, withFetch} from "@angular/common/http";
 import {provideTranslateService} from "@ngx-translate/core";
 import {provideTranslateHttpLoader} from '@ngx-translate/http-loader'
 
@@ -24,7 +24,9 @@ export const appConfig: ApplicationConfig = {
       })),
     provideClientHydration(withEventReplay()),
     provideMarkdown(),
-    provideHttpClient(),
+    // withFetch is required for prerendering: the build serves assets by
+    // patching global fetch, which the default XHR backend bypasses.
+    provideHttpClient(withFetch()),
     provideTranslateService({
       loader: provideTranslateHttpLoader({prefix:'./assets/i18n/', suffix:'.json'}),
       fallbackLang: DEFAULT_LANG,

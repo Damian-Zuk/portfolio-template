@@ -5,9 +5,11 @@ import {
   OnDestroy,
   ViewChildren,
   QueryList,
-  ElementRef
+  ElementRef,
+  PLATFORM_ID,
+  inject
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 
 import { ProjectsService } from '../../services/projects.service';
 import { ProjectCard } from '../../shared/project-card/project-card';
@@ -21,6 +23,8 @@ import { Observable } from 'rxjs';
   styleUrl: './projects-page.scss',
 })
 export class ProjectsPage implements OnInit, AfterViewInit, OnDestroy {
+  private platformId = inject(PLATFORM_ID);
+
   observer!: IntersectionObserver;
   projects$!: Observable<Project[]>;
 
@@ -35,6 +39,11 @@ export class ProjectsPage implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+    // IntersectionObserver does not exist while prerendering on the server.
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
     this.initIntersectionObserver();
 
     this.projectCards.changes.subscribe(() => {

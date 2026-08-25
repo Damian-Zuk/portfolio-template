@@ -5,12 +5,15 @@ import {
   OnDestroy,
   ViewChildren,
   QueryList,
-  ElementRef
+  ElementRef,
+  PLATFORM_ID,
+  inject
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 import { ProfileService } from '../../services/profile.service';
+import { LanguageService } from '../../services/language.service';
 import { Profile } from '../../interfaces/profile.interface';
 
 import { Observable, startWith } from 'rxjs';
@@ -24,6 +27,8 @@ import { TechnologyStack } from '../../shared/technology-stack/technology-stack'
   styleUrl: './about-page.scss',
 })
 export class AboutPage implements OnInit, AfterViewInit, OnDestroy {
+  private platformId = inject(PLATFORM_ID);
+
   observer!: IntersectionObserver;
   profile$!: Observable<Profile>;
 
@@ -31,7 +36,8 @@ export class AboutPage implements OnInit, AfterViewInit, OnDestroy {
   animatedElements!: QueryList<ElementRef<HTMLElement>>;
 
   constructor(
-    private profileService: ProfileService
+    private profileService: ProfileService,
+    public languageService: LanguageService
   ) {}
 
   ngOnInit(): void {
@@ -39,6 +45,11 @@ export class AboutPage implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+    // IntersectionObserver does not exist while prerendering on the server.
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
     this.animatedElements.changes
       .pipe(startWith(this.animatedElements))
       .subscribe(() => {

@@ -1,7 +1,8 @@
 import { DOCUMENT, Injectable, Signal, inject } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { CanActivateFn } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable, defer, map, startWith } from 'rxjs';
+import { Observable, defer, distinctUntilChanged, map, of, startWith } from 'rxjs';
 
 /** Languages the app ships translations, profiles and descriptions for. */
 export const SUPPORTED_LANGS = ['en', 'pl'] as const;
@@ -10,14 +11,17 @@ export type AppLang = (typeof SUPPORTED_LANGS)[number];
 
 export const DEFAULT_LANG: AppLang = 'en';
 
-const STORAGE_KEY = 'lang';
+// Renamed from 'lang': that key could be written by merely visiting a language
+// URL, so old values are not necessarily a choice the visitor ever made.
+const STORAGE_KEY = 'preferred-lang';
 
 export function isSupportedLang(lang: string | null | undefined): lang is AppLang {
   return !!lang && (SUPPORTED_LANGS as readonly string[]).includes(lang);
 }
 
 /**
- * Picks the startup language: saved choice, then browser locale, then default.
+ * Picks the startup language: URL prefix, then a language the visitor explicitly
+ * chose, then their browser preferences.
  *
  * Must stay synchronous — it feeds the `lang` option of `provideTranslateService`,
  * which is what guarantees `getCurrentLang()` is already set by the time the first
@@ -25,14 +29,43 @@ export function isSupportedLang(lang: string | null | undefined): lang is AppLan
  * early consumers read `undefined` and request `profile.undefined.json`.
  */
 export function resolveInitialLang(): AppLang {
-  const saved = readStoredLang();
-  if (isSupportedLang(saved)) {
-    return saved;
+  // Node exposes a `navigator` too, and its `language` reports the locale of the
+  // machine running the build — prerendered output must not depend on that. On
+  // the server `languageGuard` sets the real language per route instead.
+  if (typeof document === 'undefined') {
+    return DEFAULT_LANG;
   }
 
-  const system = typeof navigator !== 'undefined' ? navigator.language?.split('-')[0] : undefined;
+  const fromUrl = location.pathname.split('/')[1];
+  if (isSupportedLang(fromUrl)) {
+    return fromUrl;
+  }
 
-  return isSupportedLang(system) ? system : DEFAULT_LANG;
+  const chosen = readStoredLang();
+  if (isSupportedLang(chosen)) {
+    return chosen;
+  }
+
+  return browserLang() ?? DEFAULT_LANG;
+}
+
+/**
+ * First supported entry of the visitor's ordered language preferences. Reads the
+ * whole `navigator.languages` list, not just `navigator.language` — a browser can
+ * run in one language while the visitor prefers another further down the list.
+ */
+function browserLang(): AppLang | undefined {
+  const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+
+  for (const preference of preferences) {
+    const lang = preference?.split('-')[0];
+
+    if (isSupportedLang(lang)) {
+      return lang;
+    }
+  }
+
+  return undefined;
 }
 
 function readStoredLang(): string | null {
@@ -42,6 +75,13 @@ function readStoredLang(): string | null {
     return null;
   }
 }
+
+/**
+ * Applies the language of the route being entered, and holds the navigation until
+ * its translations are in — so no view ever renders against the previous language.
+ */
+export const languageGuard: CanActivateFn = (route) =>
+  inject(LanguageService).activate(route.data['lang']);
 
 @Injectable({
   providedIn: 'root',
@@ -54,7 +94,10 @@ export class LanguageService {
   readonly lang$: Observable<AppLang> = defer(() =>
     this.translate.onLangChange.pipe(
       map((event) => event.lang as AppLang),
-      startWith(this.translate.getCurrentLang() as AppLang)
+      startWith(this.translate.getCurrentLang() as AppLang),
+      // The first `onLangChange` repeats the language `startWith` already
+      // emitted (it fires once the translation file finishes loading).
+      distinctUntilChanged()
     )
   );
 
@@ -67,16 +110,25 @@ export class LanguageService {
     });
   }
 
-  use(lang: string): void {
-    if (!isSupportedLang(lang) || lang === this.current()) {
-      return;
+  /**
+   * Switches to `lang` and completes once its translations are loaded.
+   * Used by {@link languageGuard}; a no-op when the language already matches.
+   *
+   * Deliberately does not persist anything: following a link into a language —
+   * a shared URL, or a legacy address that always redirects to the default one —
+   * must not silently overwrite what the visitor prefers. Only {@link remember}
+   * does that, and only the language switcher calls it.
+   */
+  activate(lang: AppLang): Observable<boolean> {
+    if (lang === this.current()) {
+      return of(true);
     }
 
-    this.translate.use(lang);
-    this.storeLang(lang);
+    return this.translate.use(lang).pipe(map(() => true));
   }
 
-  private storeLang(lang: AppLang): void {
+  /** Records an explicit choice, so `/` honours it on the next visit. */
+  remember(lang: AppLang): void {
     try {
       localStorage.setItem(STORAGE_KEY, lang);
     } catch {
@@ -84,4 +136,10 @@ export class LanguageService {
       // won't survive a reload.
     }
   }
+
+  /** Absolute in-app link for the active language: `link('projects')` → `/pl/projects`. */
+  link(...segments: string[]): unknown[] {
+    return ['/', this.current(), ...segments];
+  }
+
 }

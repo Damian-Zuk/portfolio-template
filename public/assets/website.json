@@ -1,8 +1,10 @@
 {
   "website": {
     "title": "my-portfolio.com",
+    "url": "http://localhost:4200",
     "footerText": "John Doe — Software Engineer",
     "githubLink": "https://github.com/",
+    "cvFile": "CV.pdf",
     "languages": [
       {
         "label": "EN",

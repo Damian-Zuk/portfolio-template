@@ -5,10 +5,12 @@ import {
   OnDestroy,
   ViewChildren,
   QueryList,
-  ElementRef
+  ElementRef,
+  PLATFORM_ID,
+  inject
 } from '@angular/core';
 
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ExperienceService } from '../../services/experience.service';
 import { Experience } from '../../interfaces/experience.interface';
 import { WorkPlaceCard } from '../../shared/work-place-card/work-place-card';
@@ -22,6 +24,7 @@ import { Observable } from 'rxjs';
   styleUrl: './experience-page.scss',
 })
 export class ExperiencePage implements OnInit, AfterViewInit, OnDestroy {
+  private platformId = inject(PLATFORM_ID);
 
   experience$!: Observable<Experience>;
   observer!: IntersectionObserver;
@@ -38,6 +41,11 @@ export class ExperiencePage implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+    // IntersectionObserver does not exist while prerendering on the server.
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
     this.initIntersectionObserver();
 
     this.cards.changes.subscribe(() => {
