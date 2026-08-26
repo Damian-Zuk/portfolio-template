@@ -40,7 +40,7 @@ export class MediaMapper {
       ? filename.substring(0, filename.lastIndexOf('.'))
       : filename;
 
-    const thumbnailFile = `${dir}thumb_${nameWithoutExt}.png`;
+    const thumbnailFile = `${dir}thumb_${nameWithoutExt}.jpg`;
 
     return this.joinPath(rootDir, thumbnailFile);
   }

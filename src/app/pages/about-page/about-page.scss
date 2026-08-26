@@ -18,6 +18,9 @@
   font-size: 3rem;
   text-shadow: 0.1rem 0 black;
   transform-origin: 60% 70%;
+}
+
+.avatar-ready .hand {
   animation: hand-anim 1.5s ease-in-out;
   animation-delay: 1s;
 }
@@ -33,70 +36,56 @@
   100% { transform: rotate(0deg); }
 }
 
-@keyframes fade-in-left {
+// One entrance for the whole page; each element points it at the offset it comes
+// in from. Angular renames a component's @keyframes and rewrites the `animation`
+// declarations naming them, but in a minified build it misses any nested inside a
+// media query — those keep the original name, match no keyframes, and animate
+// nothing, leaving the element stuck on the `opacity: 0` that was only meant to
+// hold it until its turn. Only the custom property varies by width, so the one
+// declaration that names a keyframe stays where the rewrite reaches it.
+@keyframes fade-in {
   from {
-    transform: translateX(-10%);
+    transform: var(--fade-in-from);
     opacity: 0;
   }
   to {
-    transform: translateX(0);
+    transform: translate(0, 0);
     opacity: 1;
   }
 }
 
-@keyframes fade-in-right {
-  from {
-    transform: translateX(10%);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-@keyframes fade-in-top {
-  from {
-    transform: translateY(-10%);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-@keyframes fade-in-bottom {
-  from {
-    transform: translateY(10%);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
+// Held at the start of its animation until .avatar-ready lands, otherwise the
+// heading is briefly painted in place and then snaps back to fade itself in.
 .profile-heading {
-  animation: fade-in-right 0.7s ease-out;
+  --fade-in-from: translate(10%, 0);
+  opacity: 0;
+}
+
+.avatar-ready .profile-heading {
+  opacity: 1;
+  animation: fade-in 0.7s ease-out both;
 }
 
 .tech-label {
+  --fade-in-from: translate(10%, 0);
   opacity: 0;
 }
 
 .show .tech-label {
-  animation: fade-in-right 0.5s ease-out;
+  opacity: 1;
+  animation: fade-in 0.5s ease-out;
   animation-delay: 150ms;
   animation-fill-mode: both;
 }
 
 .about-section {
+  --fade-in-from: translate(-10%, 0);
   opacity: 0;
 }
 
 .show.about-section {
-  animation: fade-in-left 1s ease-out both;
+  opacity: 1;
+  animation: fade-in 1s ease-out both;
 }
 
 .github-button {
@@ -129,13 +118,25 @@
   margin-left: auto;
 }
 
+// <picture> is inline by default, which would wrap the block-level image in a
+// line box and pad the wrapper with the leftover leading.
+.avatar-wrapper picture {
+  display: block;
+}
+
 .profile-avatar {
   width: 160px;
   box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .avatar-container {
-  animation: fade-in-top 1s ease-out;
+  --fade-in-from: translate(0, -10%);
+  opacity: 0;
+}
+
+.avatar-ready .avatar-container {
+  opacity: 1;
+  animation: fade-in 1s ease-out both;
 }
 
 .profile-avatar {
@@ -168,8 +169,10 @@
     margin-top: 20px;
   }
 
+  // Narrow enough that the avatar sits above the heading rather than beside it,
+  // so the heading follows it up from below instead of in from the side.
   .profile-heading {
-    animation: fade-in-bottom 0.5s ease-out;
+    --fade-in-from: translate(0, 10%);
   }
 }
 

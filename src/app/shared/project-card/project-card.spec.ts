@@ -35,6 +35,6 @@ describe('ProjectCard', () => {
 
   it('maps media paths against the project directory', () => {
     expect(component.mediaObjects[0].mediaPath).toBe('assets/projects/example/p1.png');
-    expect(component.mediaObjects[0].thumbnailPath).toBe('assets/projects/example/thumb_p1.png');
+    expect(component.mediaObjects[0].thumbnailPath).toBe('assets/projects/example/thumb_p1.jpg');
   });
 });

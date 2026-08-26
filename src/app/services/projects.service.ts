@@ -1,7 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Observable } from 'rxjs';
-import { map, tap } from 'rxjs/operators';
+import { Observable, map, shareReplay } from 'rxjs';
 import { Project } from '../interfaces/project.interface';
 
 interface ProjectsResponse {
@@ -12,21 +11,16 @@ interface ProjectsResponse {
   providedIn: 'root',
 })
 export class ProjectsService {
+  private readonly http = inject(HttpClient);
+
   private readonly dataUrl = 'assets/projects.json';
 
-  private projectsSubject = new BehaviorSubject<Project[]>([]);
-  projects$ = this.projectsSubject.asObservable();
-
-  constructor(private http: HttpClient) {}
+  private readonly projects$ = this.http.get<ProjectsResponse>(this.dataUrl).pipe(
+    map((response) => response.projects),
+    shareReplay({ bufferSize: 1, refCount: false })
+  );
 
   load(): Observable<Project[]> {
-    return this.http.get<ProjectsResponse>(this.dataUrl).pipe(
-      map((response) => response.projects),
-      tap((projects) => this.projectsSubject.next(projects))
-    );
-  }
-
-  getProjects(): Observable<Project[]> {
     return this.projects$;
   }
 }

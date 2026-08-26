@@ -26,6 +26,22 @@ function readStoredTheme(): Theme | undefined {
   }
 }
 
+function readSystemTheme(): Theme | undefined {
+  if (typeof matchMedia === 'undefined') {
+    return undefined;
+  }
+
+  if (matchMedia('(prefers-color-scheme: light)').matches) {
+    return 'light';
+  }
+
+  if (matchMedia('(prefers-color-scheme: dark)').matches) {
+    return 'dark';
+  }
+
+  return undefined;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -33,7 +49,9 @@ export class ThemeService {
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
 
-  private readonly theme = signal<Theme>(readStoredTheme() ?? DEFAULT_THEME);
+  // An explicit choice wins; otherwise follow the OS setting, and fall back to
+  // the default where neither is available (SSR/prerender).
+  private readonly theme = signal<Theme>(readStoredTheme() ?? readSystemTheme() ?? DEFAULT_THEME);
 
   readonly current: Signal<Theme> = this.theme.asReadonly();
 

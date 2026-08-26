@@ -13,14 +13,18 @@
 </head>
 <body class="dark-theme">
   <script>
-    // Applies the saved theme before the first paint, so a light-theme visitor
-    // does not see the prerendered dark page flash. Key mirrors ThemeService.
+    // Applies the saved theme — or the OS preference when there is none —
+    // before the first paint, so a light-theme visitor does not see the
+    // prerendered dark page flash. Key mirrors ThemeService.
     try {
       var theme = localStorage.getItem('preferred-theme');
-      if (theme === 'light' || theme === 'dark') {
-        document.body.classList.remove('dark-theme', 'light-theme');
-        document.body.classList.add(theme + '-theme');
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+          ? 'light'
+          : 'dark';
       }
+      document.body.classList.remove('dark-theme', 'light-theme');
+      document.body.classList.add(theme + '-theme');
     } catch (e) {}
   </script>
   <app-root></app-root>

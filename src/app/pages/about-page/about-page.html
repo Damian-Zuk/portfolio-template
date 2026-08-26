@@ -1,6 +1,6 @@
 @if (profile$ | async; as profile) {
   
-<div class="about-page container py-4 mb-5">
+<div class="about-page container py-4 mb-5" [class.avatar-ready]="avatarReady()">
 
   <!-- AVATAR, GREETING -->
   <div class="row align-items-center justify-content-center mb-5">
@@ -9,9 +9,19 @@
 
           <div class="avatar-container col-md-4 mb-3 mb-md-0">
             <div class="avatar-wrapper">
-              <img src="img/avatar.png" alt="Avatar"
-                class="profile-avatar img-fluid rounded-circle"
-              />
+              <!-- Shipped at 2x the 160px the CSS renders it at. The intrinsic
+                   size keeps the heading below from being pushed down once the
+                   image arrives. Rebuild with tools/optimize-avatar.py. -->
+              <picture>
+                <source type="image/avif" srcset="img/avatar.avif" />
+                <source type="image/webp" srcset="img/avatar.webp" />
+                <img src="img/avatar.jpg" alt="Avatar" #avatar
+                  class="profile-avatar img-fluid rounded-circle"
+                  width="320" height="320"
+                  (load)="startAnimations()"
+                  (error)="startAnimations()"
+                />
+              </picture>
               <a [href]="profile.githubLink" 
                 target="_blank" 
                 class="github-button">

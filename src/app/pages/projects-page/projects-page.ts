@@ -31,11 +31,10 @@ export class ProjectsPage implements OnInit, AfterViewInit, OnDestroy {
   @ViewChildren(ProjectCard, { read: ElementRef })
   projectCards!: QueryList<ElementRef>;
 
-  constructor(public projectsService: ProjectsService) {}
+  constructor(private projectsService: ProjectsService) {}
 
   ngOnInit(): void {
-    this.projectsService.load().subscribe();
-    this.projects$ = this.projectsService.getProjects();
+    this.projects$ = this.projectsService.load();
   }
 
   ngAfterViewInit(): void {
