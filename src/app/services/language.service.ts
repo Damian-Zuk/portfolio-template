@@ -11,9 +11,14 @@ export type AppLang = (typeof SUPPORTED_LANGS)[number];
 
 export const DEFAULT_LANG: AppLang = 'en';
 
-// Renamed from 'lang': that key could be written by merely visiting a language
-// URL, so old values are not necessarily a choice the visitor ever made.
-const STORAGE_KEY = 'preferred-lang';
+/**
+ * Held in a cookie rather than localStorage: the Vercel edge redirect on `/`
+ * has to see this choice before any JavaScript runs, and only cookies reach it.
+ * Keep the name in sync with the `has` rule in vercel.json.
+ */
+const COOKIE_NAME = 'preferred-lang';
+
+const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 export function isSupportedLang(lang: string | null | undefined): lang is AppLang {
   return !!lang && (SUPPORTED_LANGS as readonly string[]).includes(lang);
@@ -46,6 +51,7 @@ export function resolveInitialLang(): AppLang {
     return chosen;
   }
 
+
   return browserLang() ?? DEFAULT_LANG;
 }
 
@@ -68,12 +74,11 @@ function browserLang(): AppLang | undefined {
   return undefined;
 }
 
-function readStoredLang(): string | null {
-  try {
-    return typeof localStorage !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null;
-  } catch {
-    return null;
-  }
+function readStoredLang(): string | undefined {
+  return document.cookie
+    .split('; ')
+    .find(entry => entry.startsWith(`${COOKIE_NAME}=`))
+    ?.slice(COOKIE_NAME.length + 1);
 }
 
 /**
@@ -129,12 +134,10 @@ export class LanguageService {
 
   /** Records an explicit choice, so `/` honours it on the next visit. */
   remember(lang: AppLang): void {
-    try {
-      localStorage.setItem(STORAGE_KEY, lang);
-    } catch {
-      // Storage unavailable (private mode, blocked cookies) — the choice just
-      // won't survive a reload.
-    }
+    const secure = this.document.location.protocol === 'https:' ? '; Secure' : '';
+
+    this.document.cookie =
+      `${COOKIE_NAME}=${lang}; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax${secure}`;
   }
 
   /** Absolute in-app link for the active language: `link('projects')` → `/pl/projects`. */

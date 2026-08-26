@@ -85,6 +85,12 @@
 }
 
 
+@mixin lang-menu-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
 .lang-dropdown {
   position: relative;
   display: inline-block;
@@ -101,6 +107,11 @@
 
     &:hover {
       background: hsl(0 0% 50% / 0.2);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--text-color);
+      outline-offset: 2px;
     }
 
     .flag {
@@ -154,15 +165,34 @@
     }
   }
 
-  &:hover .lang-menu,
-  &:focus-within .lang-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
+  &.open .lang-menu {
+    @include lang-menu-visible;
   }
 
-  &:hover .arrow {
+  &.open .arrow {
     transform: rotate(180deg);
+  }
+
+  // Hover is an affordance for pointer devices only; a tap must not trigger it.
+  @media (hover: hover) {
+    &:hover .lang-menu {
+      @include lang-menu-visible;
+    }
+
+    &:hover .arrow {
+      transform: rotate(180deg);
+    }
+  }
+
+  // An explicit dismissal outranks hover, so these must stay last.
+  &.closed .lang-menu {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-5px);
+  }
+
+  &.closed .arrow {
+    transform: rotate(0deg);
   }
 }
 

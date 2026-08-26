@@ -26,10 +26,6 @@ export class ProjectsService {
     );
   }
 
-  getAll(): Project[] {
-    return this.projectsSubject.value;
-  }
-
   getProjects(): Observable<Project[]> {
     return this.projects$;
   }

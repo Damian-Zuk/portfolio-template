@@ -61,27 +61,33 @@ export class AboutPage implements OnInit, AfterViewInit, OnDestroy {
     this.observer?.disconnect();
 
     this.observer = new IntersectionObserver(entries => {
-      let count = 0;
+      let revealed = 0;
 
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const element = entry.target as HTMLElement;
-
-          element.classList.add('show');
-
-          if (element.classList.contains('about-section')) {
-            if (count > 0) {
-              element.classList.add(`animation-delay-${count * 2}`);
-            }
-            count++;
-          }
+      for (const entry of entries) {
+        if (!entry.isIntersecting) {
+          continue;
         }
-      });
+
+        const element = entry.target as HTMLElement;
+
+        element.classList.add('show');
+
+        if (element.classList.contains('about-section')) {
+          if (revealed > 0) {
+            element.classList.add(`animation-delay-${revealed * 2}`);
+          }
+          revealed++;
+        }
+
+        // Revealing is one-shot. Left observed, an element scrolled back into
+        // view gains a second, different delay class and replays its animation.
+        this.observer.unobserve(element);
+      }
     }, { threshold: 0.3 });
 
-    this.animatedElements.forEach(elementRef => {
-      this.observer.observe(elementRef.nativeElement);
-    });
+    this.animatedElements
+      .filter(elementRef => !elementRef.nativeElement.classList.contains('show'))
+      .forEach(elementRef => this.observer.observe(elementRef.nativeElement));
   }
 
   ngOnDestroy(): void {

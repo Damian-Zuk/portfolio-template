@@ -1,11 +1,15 @@
-import { Component, OnInit, AfterViewInit, PLATFORM_ID, inject } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, ElementRef, HostListener, OnInit, signal, viewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { PRIMARY_OUTLET, Router, RouterModule } from '@angular/router';
 import { TranslatePipe } from "@ngx-translate/core";
 import { AppLang, LanguageService } from '../../services/language.service';
+import { ThemeService } from '../../services/theme.service';
 import { WebsiteService } from '../../services/website.service';
 import { Website } from '../../interfaces/website.interface';
 import { Observable } from 'rxjs';
+
+/** 'auto' leaves the menu to hover; 'open'/'closed' are explicit user choices that beat hover. */
+type LangMenuState = 'auto' | 'open' | 'closed';
 
 @Component({
   selector: 'app-navbar',
@@ -13,14 +17,16 @@ import { Observable } from 'rxjs';
   templateUrl: './navbar.html',
   styleUrls: ['./navbar.scss']
 })
-export class Navbar implements OnInit, AfterViewInit {
-  private platformId = inject(PLATFORM_ID);
-
+export class Navbar implements OnInit {
   website$!: Observable<Website>;
-  public isDarkMode = true;
+  langMenuState = signal<LangMenuState>('auto');
+
+  private readonly langDropdown = viewChild<ElementRef<HTMLElement>>('langDropdown');
+  private isHovered = false;
 
   constructor(
     public languageService: LanguageService,
+    private themeService: ThemeService,
     private websiteService: WebsiteService,
     private router: Router
   ) {}
@@ -29,19 +35,14 @@ export class Navbar implements OnInit, AfterViewInit {
     this.website$ = this.websiteService.load();
   }
 
-  ngAfterViewInit(): void {
-    // `document` does not exist while prerendering on the server; the initial
-    // theme class is baked into index.html instead.
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
-
-    this.resetThemeClass();
+  get isDarkMode(): boolean {
+    return this.themeService.current() === 'dark';
   }
 
   /** Stays on the current page, swapping only its language segment. */
   switchLanguage(lang: AppLang): void {
     this.languageService.remember(lang);
+    this.langMenuState.set('closed');
 
     const url = this.router.parseUrl(this.router.url);
     const segments = url.root.children[PRIMARY_OUTLET]?.segments ?? [];
@@ -53,13 +54,46 @@ export class Navbar implements OnInit, AfterViewInit {
     });
   }
 
-  toggleTheme(): void {
-    this.isDarkMode = !this.isDarkMode;
-    this.resetThemeClass();
+  toggleLangMenu(): void {
+    const state = this.langMenuState();
+    const isVisible = state === 'open' || (state === 'auto' && this.isHovered);
+    this.langMenuState.set(isVisible ? 'closed' : 'open');
   }
 
-  resetThemeClass(): void {
-    document.body.classList.value =
-      this.isDarkMode ? 'dark-theme' : 'light-theme';
+  onLangKeydown(event: Event): void {
+    event.preventDefault();
+    this.toggleLangMenu();
+  }
+
+  /** Ignores the synthetic mouse events a tap emits, so touch relies on the click toggle alone. */
+  onLangPointerEnter(event: PointerEvent): void {
+    if (event.pointerType === 'mouse') {
+      this.isHovered = true;
+    }
+  }
+
+  onLangPointerLeave(event: PointerEvent): void {
+    if (event.pointerType !== 'mouse') {
+      return;
+    }
+    this.isHovered = false;
+    this.langMenuState.set('auto');
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const dropdown = this.langDropdown()?.nativeElement;
+    if (dropdown && !dropdown.contains(event.target as Node)) {
+      this.langMenuState.set('auto');
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  closeLangMenu(): void {
+    this.langMenuState.set('closed');
+  }
+
+  toggleTheme(): void {
+    this.themeService.toggle();
   }
 }

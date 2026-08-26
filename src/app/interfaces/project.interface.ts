@@ -5,7 +5,9 @@ export interface Project {
     directory: string;
     images: string[];
     yearStart: number;
-    yearEnd: number;
-    github: string;
-    wip: boolean;
+    /** Absent for single-year projects. */
+    yearEnd?: number;
+    /** Absent when the source is not public. */
+    github?: string;
+    wip?: boolean;
 }

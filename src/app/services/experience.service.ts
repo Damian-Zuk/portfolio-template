@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject, map, tap } from 'rxjs';
+import { Observable, map, shareReplay } from 'rxjs';
 import { Experience } from '../interfaces/experience.interface';
 
 interface ExperienceResponse {
@@ -11,17 +11,16 @@ interface ExperienceResponse {
   providedIn: 'root',
 })
 export class ExperienceService {
+  private readonly http = inject(HttpClient);
+
   private readonly dataUrl = 'assets/experience.json';
 
-  private subject = new BehaviorSubject<Experience | null>(null);
-  experience$ = this.subject.asObservable();
-
-  constructor(private http: HttpClient) {}
+  private readonly experience$ = this.http.get<ExperienceResponse>(this.dataUrl).pipe(
+    map((response) => response.experience),
+    shareReplay({ bufferSize: 1, refCount: false })
+  );
 
   load(): Observable<Experience> {
-    return this.http.get<ExperienceResponse>(this.dataUrl).pipe(
-      map((response) => response.experience),
-      tap((experience) => this.subject.next(experience))
-    );
+    return this.experience$;
   }
 }

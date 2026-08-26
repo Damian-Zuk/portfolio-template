@@ -15,7 +15,6 @@ export class TechnologyService {
   private readonly dataUrl = 'assets/technologies.json';
 
   private technologiesSubject = new BehaviorSubject<Technology[]>([]);
-  technologies$ = this.technologiesSubject.asObservable();
 
   constructor(private http: HttpClient) {}
 
@@ -24,10 +23,6 @@ export class TechnologyService {
       map((response) => response.technologies),
       tap((technologies) => this.technologiesSubject.next(technologies))
     );
-  }
-
-  getAll(): Technology[] {
-    return this.technologiesSubject.value;
   }
 
   getByLabel(label: string): Technology | undefined {

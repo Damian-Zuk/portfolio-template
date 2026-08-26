@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ExperiencePage } from './experience-page';
+import { appTestProviders } from '../../testing/test-providers';
 
 describe('ExperiencePage', () => {
   let component: ExperiencePage;
@@ -8,13 +9,13 @@ describe('ExperiencePage', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ExperiencePage]
-    })
-    .compileComponents();
+      imports: [ExperiencePage],
+      providers: appTestProviders(),
+    }).compileComponents();
 
     fixture = TestBed.createComponent(ExperiencePage);
     component = fixture.componentInstance;
-    fixture.detectChanges();
+    await fixture.whenStable();
   });
 
   it('should create', () => {

@@ -16,6 +16,8 @@ import { MarkdownComponent } from 'ngx-markdown';
   styleUrl: './markdown-description.scss',
 })
 export class MarkdownDescription {
+  /** Slack before a description counts as long enough to be worth collapsing. */
+  private static readonly threshold = 20;
 
   @Input({ required: true }) markdownPath!: string;
   @Input() collapsible: boolean = true;
@@ -49,14 +51,24 @@ export class MarkdownDescription {
     const el = this.descriptionRef.nativeElement;
     this.height = el.scrollHeight;
 
-    if (!this.wasInitialized) {
-      const threshold = 20;
-      this.showToggle = this.height  > (this.collapseHeight + threshold);
-      this.showFullDescription = false;
-      el.style.maxHeight = this.collapseHeight + 'px';
-    } else if (this.showFullDescription) {
-      el.style.maxHeight = this.height + 5 + 'px';
+    // Recomputed on every measurement, not just the first: a language switch
+    // swaps in text of a different length, and so does a resize.
+    this.showToggle = this.height > (this.collapseHeight + MarkdownDescription.threshold);
+
+    if (!this.showToggle) {
+      // Short enough to show whole — drop the cap, or the text stays clipped
+      // with no button left to expand it.
+      this.showFullDescription = true;
+      el.style.maxHeight = '';
+      return;
     }
+
+    if (!this.wasInitialized) {
+      this.showFullDescription = false;
+    }
+
+    el.style.maxHeight = (this.showFullDescription ?
+      (this.height + 5) : this.collapseHeight) + 'px';
   }
 
   toggleDescription() : void {

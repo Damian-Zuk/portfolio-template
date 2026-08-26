@@ -57,28 +57,34 @@ export class ExperiencePage implements OnInit, AfterViewInit, OnDestroy {
 
   private initIntersectionObserver() {
     this.observer = new IntersectionObserver(entries => {
-      let count = 0;
+      let revealed = 0;
 
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('show');
-
-          if (count > 0) {
-            entry.target.classList.add(`animation-delay-${count}`);
-          }
-
-          count++;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) {
+          continue;
         }
-      });
+
+        entry.target.classList.add('show');
+
+        if (revealed > 0) {
+          entry.target.classList.add(`animation-delay-${revealed}`);
+        }
+
+        revealed++;
+
+        // Revealing is one-shot. Left observed, a card scrolled back into view
+        // gains a second, different delay class and replays its animation.
+        this.observer.unobserve(entry.target);
+      }
     }, { threshold: 0.1 });
   }
 
   private observeCards() {
     if (!this.cards) return;
 
-    this.cards.forEach(card => {
-      this.observer.observe(card.nativeElement);
-    });
+    this.cards
+      .filter(card => !card.nativeElement.classList.contains('show'))
+      .forEach(card => this.observer.observe(card.nativeElement));
   }
 
   ngOnDestroy() {

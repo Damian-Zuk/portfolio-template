@@ -67,10 +67,25 @@
       <div class="d-flex align-items-center">
         <div class="lang-switch d-flex align-items-center gap-2">
 
-          <div class="lang-dropdown" tabindex="0">
+          <div
+            class="lang-dropdown"
+            #langDropdown
+            [class.open]="langMenuState() === 'open'"
+            [class.closed]="langMenuState() === 'closed'"
+            (pointerenter)="onLangPointerEnter($event)"
+            (pointerleave)="onLangPointerLeave($event)"
+          >
 
             <!-- Selected language -->
-            <div class="lang-selected">
+            <div
+              class="lang-selected"
+              tabindex="0"
+              role="button"
+              [attr.aria-expanded]="langMenuState() === 'open'"
+              (click)="toggleLangMenu()"
+              (keydown.enter)="onLangKeydown($event)"
+              (keydown.space)="onLangKeydown($event)"
+            >
 
               @for (lang of website.languages; track lang.appCode) {
                 @if (lang.appCode === languageService.current()) {

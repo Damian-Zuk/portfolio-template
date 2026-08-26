@@ -34,12 +34,4 @@ export class ProfileService {
   getProfile(): Observable<Profile> {
     return this.profile$;
   }
-
-  getSkills() {
-    return this.profile$.pipe(map(p => p.skills));
-  }
-
-  getEducation() {
-    return this.profile$.pipe(map(p => p.education));
-  }
 }
